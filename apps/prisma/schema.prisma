@@ -1,0 +1,61 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Municipality {
+  id          String       @id @default(uuid())
+  name        String
+  state       String       @db.VarChar(2)
+  city        String
+  createdAt   DateTime     @default(now()) @map("created_at")
+
+  users       User[]
+  secretariats Secretariat[]
+
+  @@map("municipalities")
+}
+
+model User {
+  id             String       @id @default(uuid())
+  municipalityId String       @map("municipality_id")
+  name           String
+  email          String
+  password       String
+  role           UserRole     @default(OPERATOR)
+  active         Boolean      @default(true)
+  createdAt      DateTime     @default(now()) @map("created_at")
+
+  municipality   Municipality @relation(fields: [municipalityId], references: [id])
+
+  @@unique([municipalityId, email])
+  @@index([municipalityId])
+  @@map("users")
+}
+
+model Secretariat {
+  id             String       @id @default(uuid())
+  municipalityId String       @map("municipality_id")
+  name           String
+  active         Boolean      @default(true)
+  createdAt      DateTime     @default(now()) @map("created_at")
+
+  municipality   Municipality @relation(fields: [municipalityId], references: [id])
+
+  @@unique([municipalityId, name])
+  @@index([municipalityId])
+  @@map("secretariats")
+}
+
+enum UserRole {
+  MUNICIPAL_ADMIN
+  SECRETARIAT_ADMIN
+  FLEET_MANAGER
+  OPERATOR
+  DRIVER
+  AUDITOR
+}

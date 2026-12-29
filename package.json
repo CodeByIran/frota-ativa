@@ -1,0 +1,17 @@
+{
+  "name": "@frota/web",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w @frota/api\" \"npm run dev -w @frota/web\"",
+    "dev:api": "npm run dev -w @frota/api",
+    "dev:web": "npm run dev -w @frota/web"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

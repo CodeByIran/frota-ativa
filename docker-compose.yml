@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: frota-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: frota
+      POSTGRES_PASSWORD: frota_dev
+      POSTGRES_DB: frota_movimento
+    ports:
+      - "5432:5432"
+    volumes:
+      - frota_data:/var/lib/postgresql/data
+
+volumes:
+  frota_data:
